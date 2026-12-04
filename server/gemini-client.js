@@ -82,7 +82,10 @@ export async function callGemini(stock, thesis = null) {
       'x-goog-api-key': apiKey
     },
     body: JSON.stringify(requestBody),
-    signal: AbortSignal.timeout(35000)
+    // A bank's analysis takes 32–35 s with the thinking budget above, so the
+    // old 35 s cap failed it most of the time. 60 s leaves room under the
+    // relay's 90 s function timeout and the Android SDK's 70 s call timeout.
+    signal: AbortSignal.timeout(60000)
   });
 
   if (!res.ok) {

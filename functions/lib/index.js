@@ -600,7 +600,10 @@ async function callGemini(stock, thesis = null) {
       "x-goog-api-key": apiKey
     },
     body: JSON.stringify(requestBody),
-    signal: AbortSignal.timeout(35e3)
+    // A bank's analysis takes 32–35 s with the thinking budget above, so the
+    // old 35 s cap failed it most of the time. 60 s leaves room under the
+    // relay's 90 s function timeout and the Android SDK's 70 s call timeout.
+    signal: AbortSignal.timeout(6e4)
   });
   if (!res.ok) {
     let errorDetail = `Gemini API returned status ${res.status}`;
@@ -674,7 +677,7 @@ function cacheLocationFor({ ticker, includedNotes }, uid = null) {
 }
 
 // src/analyze.js
-var getAiSummary = onCall(async (request) => {
+var getAiSummary = onCall({ memory: "512MiB" }, async (request) => {
   const ticker = String(request.data?.ticker || "").trim();
   if (!ticker) throw new HttpsError("invalid-argument", "ticker is required");
   const location = cacheLocationFor({ ticker, includedNotes: false });
@@ -684,7 +687,7 @@ var getAiSummary = onCall(async (request) => {
   const doc = await getFirestore().doc(location.path).get();
   return { summary: doc.exists ? doc.data() : null };
 });
-var generateAiSummary = onCall({ secrets: ["GEMINI_API_KEY"] }, async (request) => {
+var generateAiSummary = onCall({ secrets: ["GEMINI_API_KEY"], timeoutSeconds: 90 }, async (request) => {
   const uid = request.auth?.uid;
   if (!uid) throw new HttpsError("unauthenticated", "sign in to generate an analysis");
   const ticker = String(request.data?.ticker || "").trim();

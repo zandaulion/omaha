@@ -23,7 +23,8 @@ import { cacheLocationFor } from './cache-key.js';
 /**
  * `{ticker: string}` in, `{summary: object|null}` out. No auth required.
  */
-export const getAiSummary = onCall(async (request) => {
+// 512MiB: a cold start overran 256 MiB (262 MiB used) on 2026-11-14.
+export const getAiSummary = onCall({ memory: '512MiB' }, async (request) => {
   const ticker = String(request.data?.ticker || '').trim();
   if (!ticker) throw new HttpsError('invalid-argument', 'ticker is required');
 
@@ -58,7 +59,9 @@ export const getAiSummary = onCall(async (request) => {
  * it: neither calls Gemini, and a secret only reaches the functions that ask
  * for it.
  */
-export const generateAiSummary = onCall({ secrets: ['GEMINI_API_KEY'] }, async (request) => {
+// timeoutSeconds: the default 60 s cannot hold a cold start plus a Gemini call
+// that may run to its own 60 s cap (see gemini-client.js).
+export const generateAiSummary = onCall({ secrets: ['GEMINI_API_KEY'], timeoutSeconds: 90 }, async (request) => {
   const uid = request.auth?.uid;
   if (!uid) throw new HttpsError('unauthenticated', 'sign in to generate an analysis');
 
