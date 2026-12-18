@@ -22,8 +22,10 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -188,7 +190,10 @@ private fun FilterSlider(label: String, display: String, value: Float,
             BasicText(label, style = OmahaType.bodySm.toTextStyle(color = Omaha.colors.textSecondary))
             BasicText(display, style = OmahaType.bodySm.toTextStyle(color = Omaha.colors.brandCyan).copy(fontWeight = FontWeight.Bold))
         }
-        Slider(value = value, onValueChange = onChange, valueRange = range, steps = steps,
+        // Material3 1.5 keeps the custom-thumb overload only on the SliderState form.
+        val sliderState = remember(range, steps) { SliderState(value, steps, range) }
+        SideEffect { if (sliderState.value != value) sliderState.value = value }
+        Slider(state = sliderState, onValueChange = onChange,
             thumb = { androidx.compose.foundation.layout.Box(
                 Modifier.size(20.dp).background(Omaha.colors.brandCyan, CircleShape)
             ) },

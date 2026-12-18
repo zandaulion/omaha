@@ -42,8 +42,11 @@ val stageScreenshotFixtures = tasks.register<Sync>("stageScreenshotFixtures") {
  */
 android {
     namespace = "com.zandaulion.omaha.app"
-    compileSdk = 37
-
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
         applicationId = if (standalone) "com.zandaulion.omaha.standalone" else "com.zandaulion.omaha"
         minSdk = 26
@@ -116,7 +119,7 @@ dependencies {
     // directly too, so this module needs the same coordinate declared again.
     implementation("androidx.glance:glance-appwidget:1.2.0")
 
-    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.foundation:foundation")
     // Material3 for exactly one component: the DCF sandbox's Slider. See
     // DcfSandbox.AssumptionSlider for why that exception is worth making —

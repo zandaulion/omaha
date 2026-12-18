@@ -8,8 +8,16 @@ val standalone = providers.gradleProperty("standalone").map(String::toBoolean).o
 
 android {
     namespace = "com.zandaulion.omaha.data"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
+    // Kotlin 2.5 makes kotlin.sourceSets an error under AGP's built-in Kotlin; AGP owns them.
+    sourceSets.getByName("main").kotlin.srcDir(
+        if (standalone) "src/standalone/kotlin" else "src/cloud/kotlin"
+    )
     defaultConfig {
         minSdk = 26
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -32,9 +40,6 @@ android {
 }
 
 kotlin {
-    sourceSets.getByName("main").kotlin.srcDir(
-        if (standalone) "src/standalone/kotlin" else "src/cloud/kotlin"
-    )
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
