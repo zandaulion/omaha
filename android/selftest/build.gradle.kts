@@ -18,8 +18,11 @@ plugins {
  */
 android {
     namespace = "com.zandaulion.omaha.selftest"
-    compileSdk = 37
-
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
         applicationId = "com.zandaulion.omaha.selftest"
         minSdk = 26

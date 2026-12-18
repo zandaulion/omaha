@@ -42,8 +42,11 @@ val stageScreenshotFixtures = tasks.register<Sync>("stageScreenshotFixtures") {
  */
 android {
     namespace = "com.zandaulion.omaha.app"
-    compileSdk = 37
-
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
         applicationId = if (standalone) "com.zandaulion.omaha.standalone" else "com.zandaulion.omaha"
         minSdk = 26

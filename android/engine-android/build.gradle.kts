@@ -5,8 +5,11 @@ plugins {
 
 android {
     namespace = "com.zandaulion.omaha.engine.android"
-    compileSdk = 37
-
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
         minSdk = 26
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
