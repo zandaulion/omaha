@@ -60,13 +60,13 @@ dependencies {
 
     // These SDKs and their implementations are absent from the standalone APK.
     if (!standalone) {
-        implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+        implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
         implementation("com.google.firebase:firebase-auth")
         implementation("com.google.firebase:firebase-functions")
         implementation("androidx.credentials:credentials:1.6.0")
         implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
         implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
-        implementation("com.android.billingclient:billing-ktx:9.1.0")
+        implementation("com.android.billingclient:billing-ktx:9.2.1")
         implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
     }
 
