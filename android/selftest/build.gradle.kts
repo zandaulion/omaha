@@ -81,7 +81,7 @@ dependencies {
     // Declared for the same reason: the numeric-locale check pokes QuickJS
     // directly rather than through an engine class, because what it is asking
     // about is the runtime underneath them all.
-    implementation("io.github.dokar3:quickjs-kt-android:1.1.3")
+    implementation("io.github.dokar3:quickjs-kt-android:1.1.4")
 
     implementation("androidx.room:room-runtime:2.8.5")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
